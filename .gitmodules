@@ -3,4 +3,4 @@
 	url = git@github.com:MrBlume/libft.git
 [submodule "ft_printf"]
 	path = ft_printf
-	url = git@github.com:MrBlume/ft_printf.git
+	url = git@github.com:En-vle/ft_printf.git
