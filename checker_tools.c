@@ -6,7 +6,7 @@
 /*   By: enviale <enviale@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/27 13:27:51 by enviale           #+#    #+#             */
-/*   Updated: 2026/11/27 15:40:42 by enviale          ###   ########.fr       */
+/*   Updated: 2026/11/27 17:23:38 by enviale          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -62,22 +62,19 @@ int	flag_checker(char *str)
 	else if (strcmp_check(str, "--adaptive"))
 		return (4);
 	else
-	{
-		write(1, "Error\n", 6);
 		return (-1);
-	}
 }
 
 int	checker(char *str)
 {
 	if (!(ft_strncmp(str, "--", 2)))
-		return (flag_checker(str));
+		flag_checker(str);
 	if (int_only_checker(str))
 	{
 		ft_atoi(str);
-		return (1);
+		return (5);
 	}
 	if (stack_in_1_string(str))
 		return (-1);
-	//a definir
+	// faire le atoi et le split correspondant afin de pouvoir commencer les manip des listes chainees
 }
