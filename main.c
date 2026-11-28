@@ -6,7 +6,7 @@
 /*   By: enviale <enviale@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/24 14:05:29 by enviale           #+#    #+#             */
-/*   Updated: 2026/11/27 17:23:42 by enviale          ###   ########.fr       */
+/*   Updated: 2026/11/28 10:28:41 by enviale          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -28,9 +28,12 @@ void	choose_algo(char *argv[], int index)
 int	main(int argc, char *argv[])
 {
 	int		i;
-	t_stack	stack_a;
+	t_stack	*stack_a;
+	t_stack	*stack_b;
 
 	i = 1;
+	stack_a = NULL;
+	stack_b = NULL;
 	while (i != argc)
 	{
 		if (checker(argv[i]) == -1)
