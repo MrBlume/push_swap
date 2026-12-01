@@ -11,7 +11,7 @@ PRINTF		= $(PRINTF_DIR)/libftprintf.a
 
 INCLUDES	= -I includes -I $(LIBFT_DIR) -I $(PRINTF_DIR)
 
-SRCS		= main.c checker_tools.c
+SRCS		= main.c checker_tools.c checker_tools2.c
 OBJS		= $(SRCS:.c=.o)
 
 all: $(NAME)

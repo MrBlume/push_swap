@@ -6,7 +6,7 @@
 /*   By: enviale <enviale@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/24 14:07:54 by enviale           #+#    #+#             */
-/*   Updated: 2026/11/27 14:26:32 by enviale          ###   ########.fr       */
+/*   Updated: 2026/12/01 14:08:28 by enviale          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -21,5 +21,6 @@ typedef struct s_stack
 }	t_stack;
 int	flag_checker(char *str);
 int	strcmp_check(const char *s1, const char *s2);
-
+int	checker(char *str);
+int	atoi_check(const char *str);
 #endif

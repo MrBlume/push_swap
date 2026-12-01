@@ -1,12 +1,12 @@
 /* ************************************************************************** */
 /*                                                                            */
-/*                                                       :::      ::::::::    */
-/*   checker_tools2.c                                  :+:      :+:    :+:    */
-/*                                                   +:+ +:+         +:+      */
-/*   By: enviale <enviale@student.42.fr>           #+#  +:+       +#+         */
-/*                                               +#+#+#+#+#+   +#+            */
-/*   Created: 2026/11/28 09:50:01 by enviale          #+#    #+#              */
-/*   Updated: 2026/11/28 11:22:35 by enviale         ###   ########.fr        */
+/*                                                        :::      ::::::::   */
+/*   checker_tools2.c                                   :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: enviale <enviale@student.42.fr>            +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2026/11/28 09:50:01 by enviale           #+#    #+#             */
+/*   Updated: 2026/12/01 15:09:32 by enviale          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -37,3 +37,9 @@ int	atoi_check(const char *str)
 		return (0);
 	return (1);
 }
+
+// parse
+// aue des chiffre ou espae ?
+// split par espace
+// si split correct ?
+// envoie dans a si oui
