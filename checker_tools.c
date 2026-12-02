@@ -6,7 +6,7 @@
 /*   By: enviale <enviale@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/27 13:27:51 by enviale           #+#    #+#             */
-/*   Updated: 2026/12/01 14:49:46 by enviale          ###   ########.fr       */
+/*   Updated: 2026/12/02 11:42:28 by enviale          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -31,11 +31,26 @@ int	strcmp_check(const char *s1, const char *s2)
 	return (1);
 }
 
-// int	stack_in_1_string(char *str)
-// {
-// 	// in progress
-// 	return (0);
-// }
+int	stack_in_1_string(char *str)
+{
+	char	**tab;
+	int		i;
+
+	i = 0;
+	if (str[i] == '\0')
+		return (-1);
+	tab = ft_split(str, ' ');
+	if (tab || tab[0])
+		return (free(tab), -1);
+	while (tab[i])
+	{
+		if (int_only_checker(tab[i]) == 1)
+			i++;
+		if (int_only_checker(tab[i]) == 0)
+			return (-1);
+	}
+	return (free(tab), 1);
+}
 
 int	int_only_checker(char *str)
 {
@@ -75,7 +90,4 @@ int	checker(char *str)
 	if (!(ft_strncmp(str, "--", 2)))
 		return (flag_checker(str));
 	return (int_only_checker(str));
-	// if (stack_in_1_string(str))
-	// 	return (-1);
-	// faire le atoi et le split correspondant afin de pouvoir commencer les manip des listes chainees
 }
