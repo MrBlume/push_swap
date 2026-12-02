@@ -6,7 +6,7 @@
 /*   By: enviale <enviale@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/28 09:50:01 by enviale           #+#    #+#             */
-/*   Updated: 2026/12/01 15:09:32 by enviale          ###   ########.fr       */
+/*   Updated: 2026/12/02 15:07:33 by enviale          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -34,12 +34,6 @@ int	atoi_check(const char *str)
 	}
 	res = res * sign;
 	if (res >= 2147483648 || res <= -2147483649)
-		return (0);
-	return (1);
+		return (-1);
+	return (res);
 }
-
-// parse
-// aue des chiffre ou espae ?
-// split par espace
-// si split correct ?
-// envoie dans a si oui

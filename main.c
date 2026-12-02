@@ -6,7 +6,7 @@
 /*   By: enviale <enviale@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/24 14:05:29 by enviale           #+#    #+#             */
-/*   Updated: 2026/12/02 13:49:24 by enviale          ###   ########.fr       */
+/*   Updated: 2026/12/02 14:42:37 by enviale          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -30,27 +30,29 @@ int	main(int argc, char *argv[])
 {
 	int		i;
 	int		flag_count;
+	int		isFlagSet;
 	t_stack	*stack_a;
 	t_stack	*stack_b;
 
 	i = 1;
 	flag_count = 4;
+	isFlagSet = 0;
 	stack_a = NULL;
 	stack_b = NULL;
 	while (i != argc)
 	{
-		if (ft_strncmp(argv[i], "--", 2) == 0)
+		if (ft_strncmp(argv[i], "--", 2) == 0 && isFlagSet == 0)
 		{
-			// ft_printf("rentre dans la condition du strncmp\n");
 			flag_count = flag_checker(argv[i]);
+			isFlagSet = 1;
 			i++;
 			if (flag_count == -1)
 				return (ft_printf("Error flag\n"));
 		}
-		else if (checker(argv[i]) != -1)
-			i++;
 		else if (checker(argv[i]) == -1)
-			return (ft_printf("Error checker\n"));
+			return (ft_printf("Error\n"));
+		else
+			i++;
 	}
 	choose_algo(flag_count);
 	return (0);
