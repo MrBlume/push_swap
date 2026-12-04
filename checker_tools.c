@@ -6,13 +6,11 @@
 /*   By: enviale <enviale@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/27 13:27:51 by enviale           #+#    #+#             */
-/*   Updated: 2026/12/02 16:26:37 by enviale          ###   ########.fr       */
+/*   Updated: 2026/12/04 10:43:04 by enviale          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "push_swap.h"
-#include "libft.h"
-#include "ft_printf.h"
 
 int	strcmp_check(const char *s1, const char *s2)
 {
@@ -43,13 +41,9 @@ int	checker(char *str)
 	tab = ft_split(str, ' ');
 	if (!tab || !tab[0])
 		return (free(tab), -1);
-	while (tab[i])
-	{
-		if (int_only_checker(tab[i]) == -1)
-			return (-1);
-		i++;
-	}
-	if (isThereDoublons(tab) == -1)
+	if (int_only_checker(tab[i]) == -1)
+		return (-1);
+	if (is_there_doublons(tab) == -1)
 		return (free(tab), -1);
 	return (free(tab), 1);
 }
@@ -73,7 +67,7 @@ int	int_only_checker(char *str)
 	return (atoi_check(str));
 }
 
-int	isThereDoublons(char **tab)
+int	is_there_doublons(char **tab)
 {
 	int	j;
 	int	i;
@@ -86,7 +80,7 @@ int	isThereDoublons(char **tab)
 	{
 		while (tab[j])
 		{
-			if (tab[i] == tab[j])
+			if (ft_atoi(tab[i]) == ft_atoi(tab[j]))
 				return (ft_printf("erreur doublons\n"), -1);
 			j++;
 		}

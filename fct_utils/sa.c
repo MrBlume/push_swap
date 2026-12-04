@@ -6,7 +6,13 @@
 /*   By: enviale <enviale@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/24 16:09:57 by enviale           #+#    #+#             */
-/*   Updated: 2026/11/24 16:09:58 by enviale          ###   ########.fr       */
+/*   Updated: 2026/12/04 10:39:52 by enviale          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
+#include "push_swap.h"
+
+void	sa(t_stack **stack_a)
+{
+	ft_printf("sa\n");
+}

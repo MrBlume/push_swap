@@ -6,9 +6,11 @@
 /*   By: enviale <enviale@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/28 09:50:01 by enviale           #+#    #+#             */
-/*   Updated: 2026/12/02 15:07:33 by enviale          ###   ########.fr       */
+/*   Updated: 2026/12/04 09:30:46 by enviale          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
+
+#include "push_swap.h"
 
 int	atoi_check(const char *str)
 {

@@ -6,7 +6,69 @@
 /*   By: enviale <enviale@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/24 16:10:49 by enviale           #+#    #+#             */
-/*   Updated: 2026/12/01 17:36:48 by enviale          ###   ########.fr       */
+/*   Updated: 2026/12/04 10:38:55 by enviale          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
+#include "push_swap.h"
+
+t_stack	*ft_stacklast(t_stack *stack)
+{
+	while (stack)
+	{
+		if (!stack->next)
+			return (stack);
+		stack = stack->next;
+	}
+	return (stack);
+}
+
+void	ft_stackadd_front(t_stack **stack, t_stack *new)
+{
+	new->next = *stack;
+	new->prev = NULL;
+	*stack = new;
+}
+
+void	ft_stackadd_back(t_stack **stack, t_stack *new)
+{
+	t_stack	*last;
+
+	if (stack)
+	{
+		if (*stack)
+		{
+			last = ft_stacklast(*stack);
+			last->next = new;
+			new->prev = last;
+		}
+		else
+			*stack = new;
+	}
+}
+
+t_stack	*ft_stacknew(void *content)
+{
+	t_stack	*stack;
+
+	stack = (t_stack *) malloc(sizeof(t_stack));
+	if (!stack)
+		return (NULL);
+	stack->content = content;
+	stack->next = NULL;
+	stack->prev = NULL;
+	return (stack);
+}
+
+int	ft_stacksize(t_stack *stack)
+{
+	unsigned int	i;
+
+	i = 0;
+	while (stack)
+	{
+		stack = stack->next;
+		i++;
+	}
+	return (i);
+}
