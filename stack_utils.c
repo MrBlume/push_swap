@@ -6,7 +6,7 @@
 /*   By: enviale <enviale@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/24 16:10:49 by enviale           #+#    #+#             */
-/*   Updated: 2026/12/04 10:38:55 by enviale          ###   ########.fr       */
+/*   Updated: 2026/12/04 14:20:38 by enviale          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -25,8 +25,10 @@ t_stack	*ft_stacklast(t_stack *stack)
 
 void	ft_stackadd_front(t_stack **stack, t_stack *new)
 {
-	new->next = *stack;
+	if (!stack || !new)
+		return ;
 	new->prev = NULL;
+	new->next = *stack;
 	*stack = new;
 }
 
@@ -47,7 +49,7 @@ void	ft_stackadd_back(t_stack **stack, t_stack *new)
 	}
 }
 
-t_stack	*ft_stacknew(void *content)
+t_stack	*ft_stacknew(int content)
 {
 	t_stack	*stack;
 
