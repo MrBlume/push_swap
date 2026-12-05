@@ -6,22 +6,26 @@
 /*   By: enviale <enviale@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/24 14:05:29 by enviale           #+#    #+#             */
-/*   Updated: 2026/12/05 11:13:03 by enviale          ###   ########.fr       */
+/*   Updated: 2026/12/05 12:00:02 by enviale          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "push_swap.h"
 
-void	choose_algo(int flag_count)
+int	choose_algo(int flag_count)
 {
 	if (flag_count == 1)
-		ft_printf("simple_prgm()\n");
+		return (ft_printf("simple_prgm()\n"));
 	else if (flag_count == 2)
-		ft_printf("medium_prgm()\n");
+		return (ft_printf("medium_prgm()\n"));
 	else if (flag_count == 3)
-		ft_printf("complex_prgm()\n");
+		return (ft_printf("complex_prgm()\n"));
 	else if (flag_count == 4)
-		ft_printf("adaptative_prgm()\n");
+		return (ft_printf("adaptative_prgm()\n"));
+	else if (flag_count == 5)
+		return (ft_printf("bench_prgm(flag_count,..)\n"));
+	else
+		return (ft_printf("erreur impossible car gestion derreur fait avt\n"));
 }
 
 int	utils4main(int argc, char *argv[])
@@ -38,7 +42,8 @@ int	utils4main(int argc, char *argv[])
 		if (ft_strncmp(argv[i], "--", 2) == 0 && is_flag_set == 0)
 		{
 			flag_count = flag_checker(argv[i]);
-			is_flag_set = 1;
+			if (flag_count <= 4 && flag_count >= 1)
+				is_flag_set = 1;
 			i++;
 			if (flag_count == -1)
 				return (ft_printf("Error flag\n"));
@@ -48,8 +53,7 @@ int	utils4main(int argc, char *argv[])
 		else
 			i++;
 	}
-	choose_algo(flag_count);
-	return (0);
+	return (choose_algo(flag_count));
 }
 
 int	main(int argc, char *argv[])

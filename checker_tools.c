@@ -6,7 +6,7 @@
 /*   By: enviale <enviale@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/27 13:27:51 by enviale           #+#    #+#             */
-/*   Updated: 2026/12/05 11:00:47 by enviale          ###   ########.fr       */
+/*   Updated: 2026/12/05 11:58:58 by enviale          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -38,6 +38,8 @@ int	checker(char *str)
 	i = 0;
 	if (str[i] == '\0')
 		return (-1);
+	if (strcmp_check(str, "--bench"))
+		return (ft_printf("bench_prgm(flag_count,..)\n"));
 	tab = ft_split(str, ' ');
 	if (!tab || !tab[0])
 		return (free(tab), -1);

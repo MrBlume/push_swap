@@ -6,7 +6,7 @@
 /*   By: enviale <enviale@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/24 14:07:54 by enviale           #+#    #+#             */
-/*   Updated: 2026/12/05 11:13:18 by enviale          ###   ########.fr       */
+/*   Updated: 2026/12/05 11:31:45 by enviale          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -28,7 +28,7 @@ int		atoi_check(const char *str);
 int		checker(char *str);
 int		is_there_doublons(char **tab);
 int		utils4main(int argc, char *argv[]);
-void	choose_algo(int flag_count);
+int		choose_algo(int flag_count);
 void	ft_stackadd_back(t_stack **stack, t_stack *new);
 void	ft_stackadd_front(t_stack **stack, t_stack *new);
 t_stack	*ft_stacklast(t_stack *stack);
