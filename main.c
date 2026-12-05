@@ -3,65 +3,101 @@
 /*                                                        :::      ::::::::   */
 /*   main.c                                             :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: enviale <enviale@student.42.fr>            +#+  +:+       +#+        */
+/*   By: blume <blume@student.42.fr>                +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/24 14:05:29 by enviale           #+#    #+#             */
-/*   Updated: 2026/12/05 12:00:02 by enviale          ###   ########.fr       */
+/*   Updated: 2026/12/05 21:31:17 by blume            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "push_swap.h"
 
-int	choose_algo(int flag_count)
+static int	append_arg_to_stack(t_stack **stack_a, const char *arg)
 {
-	if (flag_count == 1)
-		return (ft_printf("simple_prgm()\n"));
-	else if (flag_count == 2)
-		return (ft_printf("medium_prgm()\n"));
-	else if (flag_count == 3)
-		return (ft_printf("complex_prgm()\n"));
-	else if (flag_count == 4)
-		return (ft_printf("adaptative_prgm()\n"));
-	else if (flag_count == 5)
-		return (ft_printf("bench_prgm(flag_count,..)\n"));
-	else
-		return (ft_printf("erreur impossible car gestion derreur fait avt\n"));
+	char	**tab;
+	int		i;
+	long	val;
+	t_stack	*node;
+
+	if (checker((char *)arg) == -1)
+		return (-1);
+	tab = ft_split(arg, ' ');
+	if (!tab)
+		return (-1);
+	i = -1;
+	while (tab[++i])
+	{
+		val = ft_atoi(tab[i]);
+		if (is_there_doublons(*stack_a, (int)val))
+			return (free_split(tab), -1);
+		node = ft_stacknew((int)val);
+		if (!node)
+			return (free_split(tab), -1);
+		ft_stackadd_back(stack_a, node);
+	}
+	return (free_split(tab), 0);
 }
 
-int	utils4main(int argc, char *argv[])
+int	choose_algo(t_stack **a, t_stack **b, int flag)
+{
+	if (is_sorted(*a))
+		return (0);
+	index_stack(*a);
+	if (flag == 1)
+		sort_simple(a);
+	else if (flag == 2)
+		sort_medium(a, b);
+	else if (flag == 3)
+		sort_complex(a, b);
+	else if (flag == 4)
+		sort_adaptive(a, b);
+	else if (flag == 5)
+		sort_adaptive(a, b);
+	return (0);
+}
+
+int	utils4main(int argc, char *argv[], t_stack **stack_a)
 {
 	int	i;
-	int	flag_count;
+	int	flag;
 	int	is_flag_set;
 
 	i = 1;
-	flag_count = 4;
+	flag = 4;
 	is_flag_set = 0;
-	while (i != argc)
+	while (i < argc)
 	{
 		if (ft_strncmp(argv[i], "--", 2) == 0 && is_flag_set == 0)
 		{
-			flag_count = flag_checker(argv[i]);
-			if (flag_count <= 4 && flag_count >= 1)
+			flag = flag_checker(argv[i]);
+			if (flag== -1)
+				return (ft_printf("Error\n"), -1);
+			if (flag >= 1 && flag <= 5)
 				is_flag_set = 1;
 			i++;
-			if (flag_count == -1)
-				return (ft_printf("Error flag\n"));
 		}
-		else if (checker(argv[i]) == -1)
-			return (ft_printf("Error\n"));
+		else if (append_arg_to_stack(stack_a, argv[i]) == -1)
+			return (ft_printf("Error\n"), -1);
 		else
 			i++;
 	}
-	return (choose_algo(flag_count));
+	return (flag);
 }
 
 int	main(int argc, char *argv[])
 {
 	t_stack	*stack_a;
 	t_stack	*stack_b;
+	int		flag;
 
+	if (argc == 1)
+		return (0);
 	stack_a = NULL;
 	stack_b = NULL;
-	return (utils4main(argc, argv));
+	flag = utils4main(argc, argv, &stack_a);
+	if (flag == -1)
+		return (stack_clear(&stack_a), stack_clear(&stack_b), 1);
+	if (stack_a)
+		choose_algo(&stack_a, &stack_b, flag);
+	return (stack_clear(&stack_a), stack_clear(&stack_b), 0);
 }

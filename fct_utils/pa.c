@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   pa.c                                               :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: enviale <enviale@student.42.fr>            +#+  +:+       +#+        */
+/*   By: blume <blume@student.42.fr>                +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/24 14:05:31 by enviale           #+#    #+#             */
-/*   Updated: 2026/12/05 09:33:20 by enviale          ###   ########.fr       */
+/*   Updated: 2026/12/05 21:12:13 by blume            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,13 +14,19 @@
 
 void	pa(t_stack **stack_a, t_stack **stack_b)
 {
-	t_stack	*tmp_stack;
+	t_stack	*tmp;
 
-	if (!stack_b || !*stack_b || !(*stack_b)->next)
+	if (!stack_a || !stack_b || !*stack_b)
 		return ;
-	tmp_stack = (*stack_b);
-	*stack_b = (*stack_b)->next;
-	ft_stackadd_front(stack_a, tmp_stack);
+	tmp = ft_stackfirst(*stack_b);
+	*stack_b = tmp->next;
+	if (*stack_b)
+		(*stack_b)->prev = NULL;
+	tmp->prev = NULL;
+	tmp->next = *stack_a;
+	if (*stack_a)
+		(*stack_a)->prev = tmp;
+	*stack_a = tmp;
 	ft_printf("pa\n");
 }
 

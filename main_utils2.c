@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   checker_tools2.c                                   :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: enviale <enviale@student.42.fr>            +#+  +:+       +#+        */
+/*   By: blume <blume@student.42.fr>                +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/28 09:50:01 by enviale           #+#    #+#             */
-/*   Updated: 2026/12/04 09:30:46 by enviale          ###   ########.fr       */
+/*   Updated: 2026/12/05 20:24:38 by blume            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -26,16 +26,15 @@ int	atoi_check(const char *str)
 	if (str[i] == '-' || str[i] == '+')
 	{
 		if (str[i] == '-')
-			sign = sign * -1;
+			sign = -1;
 		i++;
 	}
 	while (str[i] >= '0' && str[i] <= '9')
 	{
 		res = res * 10 + (str[i] - '0');
+		if (res * sign > 2147483647 || res * sign < -2147483648)
+			return (-1);
 		i++;
 	}
-	res = res * sign;
-	if (res >= 2147483648 || res <= -2147483649)
-		return (-1);
-	return (res);
+	return (0);
 }

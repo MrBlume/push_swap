@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   pb.c                                               :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: enviale <enviale@student.42.fr>            +#+  +:+       +#+        */
+/*   By: blume <blume@student.42.fr>                +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/24 14:05:33 by enviale           #+#    #+#             */
-/*   Updated: 2026/12/05 09:34:37 by enviale          ###   ########.fr       */
+/*   Updated: 2026/12/05 21:13:41 by blume            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,12 +14,18 @@
 
 void	pb(t_stack **stack_a, t_stack **stack_b)
 {
-	t_stack	*tmp_stack;
+	t_stack	*tmp;
 
-	if (!stack_a || !*stack_a || !(*stack_a)->next)
+	if (!stack_b || !stack_a || !*stack_a)
 		return ;
-	tmp_stack = (*stack_a);
-	*stack_a = (*stack_a)->next;
-	ft_stackadd_front(stack_b, tmp_stack);
+	tmp = ft_stackfirst(*stack_a);
+	*stack_a = tmp->next;
+	if (*stack_a)
+		(*stack_a)->prev = NULL;
+	tmp->prev = NULL;
+	tmp->next = *stack_b;
+	if (*stack_b)
+		(*stack_b)->prev = tmp;
+	*stack_b = tmp;
 	ft_printf("pb\n");
 }

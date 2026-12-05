@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   sb.c                                               :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: enviale <enviale@student.42.fr>            +#+  +:+       +#+        */
+/*   By: blume <blume@student.42.fr>                +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/24 14:05:42 by enviale           #+#    #+#             */
-/*   Updated: 2026/12/04 15:40:58 by enviale          ###   ########.fr       */
+/*   Updated: 2026/12/05 21:18:53 by blume            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,12 +14,14 @@
 
 void	sb(t_stack **stack_b)
 {
-	int	tmp_content;
+	int	tmp;
 
-	if (!stack_b || !*stack_b || !(*stack_b)->next)
+	if (!stack_b || !*stack_b)
 		return ;
-	tmp_content = (*stack_b)->content;
+	if (!(*stack_b)->next)
+		return ;
+	tmp = (*stack_b)->content;
 	(*stack_b)->content = (*stack_b)->next->content;
-	(*stack_b)->next->content = tmp_content;
+	(*stack_b)->next->content = tmp;
 	ft_printf("sb\n");
 }

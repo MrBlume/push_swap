@@ -3,29 +3,31 @@
 /*                                                        :::      ::::::::   */
 /*   ss.c                                               :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: enviale <enviale@student.42.fr>            +#+  +:+       +#+        */
+/*   By: blume <blume@student.42.fr>                +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/24 14:05:43 by enviale           #+#    #+#             */
-/*   Updated: 2026/12/04 15:41:05 by enviale          ###   ########.fr       */
+/*   Updated: 2026/12/05 21:19:18 by blume            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../push_swap.h"
 
+static void	swap_s(t_stack **lst)
+{
+	int	tmp;
+
+	if (!lst || !*lst)
+		return ;
+	if (!(*lst)->next)
+		return ;
+	tmp = (*lst)->content;
+	(*lst)->content = (*lst)->next->content;
+	(*lst)->next->content = tmp;
+}
+
 void	ss(t_stack **stack_a, t_stack **stack_b)
 {
-	int	tmp_content_a;
-	int	tmp_content_b;
-
-	if (!stack_a || !*stack_a || !(*stack_a)->next)
-		return ;
-	tmp_content_a = (*stack_a)->content;
-	(*stack_a)->content = (*stack_a)->next->content;
-	(*stack_a)->next->content = tmp_content_a;
-	if (!stack_b || !*stack_b || !(*stack_b)->next)
-		return ;
-	tmp_content_b = (*stack_b)->content;
-	(*stack_b)->content = (*stack_b)->next->content;
-	(*stack_b)->next->content = tmp_content_b;
+	swap_s(stack_a);
+	swap_s(stack_b);
 	ft_printf("ss\n");
 }

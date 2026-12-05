@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   stack_utils.c                                      :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: enviale <enviale@student.42.fr>            +#+  +:+       +#+        */
+/*   By: blume <blume@student.42.fr>                +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/24 16:10:49 by enviale           #+#    #+#             */
-/*   Updated: 2026/12/05 10:38:03 by enviale          ###   ########.fr       */
+/*   Updated: 2026/12/05 21:12:46 by blume            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -23,12 +23,23 @@ t_stack	*ft_stacklast(t_stack *stack)
 	return (stack);
 }
 
+t_stack	*ft_stackfirst(t_stack *stack)
+{
+	if (!stack)
+		return (NULL);
+	while (stack->prev)
+		stack = stack->prev;
+	return (stack);
+}
+
 void	ft_stackadd_front(t_stack **stack, t_stack *new)
 {
 	if (!stack || !new)
 		return ;
 	new->prev = NULL;
 	new->next = *stack;
+	if (*stack)
+		(*stack)->prev = new;
 	*stack = new;
 }
 
@@ -36,16 +47,19 @@ void	ft_stackadd_back(t_stack **stack, t_stack *new)
 {
 	t_stack	*last;
 
-	if (stack)
+	if (!stack || !new)
+		return ;
+	new->next = NULL;
+	if (*stack)
 	{
-		if (*stack)
-		{
-			last = ft_stacklast(*stack);
-			last->next = new;
-			new->prev = last;
-		}
-		else
-			*stack = new;
+		last = ft_stacklast(*stack);
+		last->next = new;
+		new->prev = last;
+	}
+	else
+	{
+		new->prev = NULL;
+		*stack = new;
 	}
 }
 
@@ -62,7 +76,7 @@ t_stack	*ft_stacknew(int content)
 	return (stack);
 }
 
-int	ft_stacksize(t_stack *stack)
+int	ft_stacksize(const t_stack *stack)
 {
 	unsigned int	i;
 
@@ -73,4 +87,21 @@ int	ft_stacksize(t_stack *stack)
 		i++;
 	}
 	return (i);
+}
+
+void	stack_clear(t_stack **stack)
+{
+	t_stack	*current;
+	t_stack	*next_node;
+
+	if (!stack || !*stack)
+		return ;
+	current = *stack;
+	while (current)
+	{
+		next_node = current->next;
+		free(current);
+		current = next_node;
+	}
+	*stack = NULL;
 }

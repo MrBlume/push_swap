@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   rra.c                                              :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: enviale <enviale@student.42.fr>            +#+  +:+       +#+        */
+/*   By: blume <blume@student.42.fr>                +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/24 14:05:36 by enviale           #+#    #+#             */
-/*   Updated: 2026/12/05 10:39:32 by enviale          ###   ########.fr       */
+/*   Updated: 2026/12/05 21:16:42 by blume            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,14 +14,18 @@
 
 void	rra(t_stack **stack_a)
 {
-	t_stack	*tmp_stack;
+	t_stack	*tmp;
+	t_stack	*last;
 
-	if (!stack_a || !*stack_a || !(*stack_a)->next)
+	if (!stack_a || ft_stacksize(*stack_a) < 2)
 		return ;
-	tmp_stack = ft_stacklast(*stack_a);
-	tmp_stack->prev->next = NULL;
-	tmp_stack->prev = NULL;
-	ft_stackadd_front(stack_a, tmp_stack);
+	last = ft_stacklast(*stack_a);
+	tmp = *stack_a;
+	last->prev->next = NULL;
+	last->prev = NULL;
+	last->next = tmp;
+	tmp->prev = last;
+	*stack_a = last;
 	ft_printf("rra\n");
 }
 

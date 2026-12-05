@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   rb.c                                               :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: enviale <enviale@student.42.fr>            +#+  +:+       +#+        */
+/*   By: blume <blume@student.42.fr>                +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/04 10:40:46 by enviale           #+#    #+#             */
-/*   Updated: 2026/12/05 09:46:14 by enviale          ###   ########.fr       */
+/*   Updated: 2026/12/05 21:17:05 by blume            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,14 +14,16 @@
 
 void	rb(t_stack **stack_b)
 {
-	t_stack	*tmp_stack;
+	t_stack	*tmp;
 
-	if (!stack_b || !*stack_b || !(*stack_b)->next)
+	if (!stack_b || ft_stacksize(*stack_b) < 2)
 		return ;
-	tmp_stack = (*stack_b);
-	*stack_b = (*stack_b)->next;
-	ft_stackadd_back(stack_b, tmp_stack);
-	tmp_stack->next = NULL;
+	tmp = ft_stackfirst(*stack_b);
+	*stack_b = tmp->next;
+	(*stack_b)->prev = NULL;
+	tmp->next = NULL;
+	tmp->prev = ft_stacklast(*stack_b);
+	tmp->prev->next = tmp;
 	ft_printf("rb\n");
 }
 

@@ -3,32 +3,33 @@
 /*                                                        :::      ::::::::   */
 /*   rr.c                                               :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: enviale <enviale@student.42.fr>            +#+  +:+       +#+        */
+/*   By: blume <blume@student.42.fr>                +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/24 14:05:35 by enviale           #+#    #+#             */
-/*   Updated: 2026/12/05 09:49:30 by enviale          ###   ########.fr       */
+/*   Updated: 2026/12/05 21:15:55 by blume            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../push_swap.h"
 
+static void	rotate_r(t_stack **stack)
+{
+	t_stack	*tmp;
+
+	if (!stack || ft_stacksize(*stack) < 2)
+		return ;
+	tmp = ft_stackfirst(*stack);
+	*stack = tmp->next;
+	(*stack)->prev = NULL;
+	tmp->next = NULL;
+	tmp->prev = ft_stacklast(*stack);
+	tmp->prev->next = tmp;
+}
+
 void	rr(t_stack **stack_a, t_stack **stack_b)
 {
-	t_stack	*tmp_stack_a;
-	t_stack	*tmp_stack_b;
-
-	if (!stack_a || !*stack_a || !(*stack_a)->next)
-		return ;
-	tmp_stack_a = (*stack_a);
-	*stack_a = (*stack_a)->next;
-	ft_stackadd_back(stack_a, tmp_stack_a);
-	tmp_stack_a->next = NULL;
-	if (!stack_b || !*stack_b || !(*stack_b)->next)
-		return ;
-	tmp_stack_b = (*stack_b);
-	*stack_b = (*stack_b)->next;
-	ft_stackadd_back(stack_b, tmp_stack_b);
-	tmp_stack_b->next = NULL;
+	rotate_r(stack_a);
+	rotate_r(stack_b);
 	ft_printf("rr\n");
 }
 

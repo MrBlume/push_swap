@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   push_swap.h                                        :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: enviale <enviale@student.42.fr>            +#+  +:+       +#+        */
+/*   By: blume <blume@student.42.fr>                +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/24 14:07:54 by enviale           #+#    #+#             */
-/*   Updated: 2026/12/05 11:31:45 by enviale          ###   ########.fr       */
+/*   Updated: 2026/12/05 21:16:08 by blume            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -18,22 +18,42 @@
 typedef struct s_stack
 {
 	int				content;
+	int				idx;
 	struct s_stack	*prev;
 	struct s_stack	*next;
 }	t_stack;
+
 int		flag_checker(char *str);
 int		strcmp_check(const char *s1, const char *s2);
+void	free_split(char **tab);
 int		int_only_checker(char *str);
 int		atoi_check(const char *str);
 int		checker(char *str);
-int		is_there_doublons(char **tab);
-int		utils4main(int argc, char *argv[]);
-int		choose_algo(int flag_count);
+int	is_there_doublons(const t_stack *stack, int value);
+int	parse_and_push_str(t_stack **stack_a, char *str);
+
+int		utils4main(int argc, char *argv[], t_stack **stack_a);
+int		choose_algo(t_stack **a, t_stack **b, int flag_count);
 void	ft_stackadd_back(t_stack **stack, t_stack *new);
 void	ft_stackadd_front(t_stack **stack, t_stack *new);
+t_stack	*ft_stackfirst(t_stack *stack);
 t_stack	*ft_stacklast(t_stack *stack);
 t_stack	*ft_stacknew(int content);
-int		ft_stacksize(t_stack *stack);
+int		ft_stacksize(const t_stack *stack);
+void	stack_clear(t_stack **stack);
+
+int		is_sorted(const t_stack *a);
+int		find_extremum_pos(const t_stack *s, int find_max);
+int		find_idx_pos(const t_stack *s, int find_max);
+void	bring_pos_to_top_a(t_stack **stack_a, int pos);
+void	bring_pos_to_top_b(t_stack **stack_b, int pos);
+void	index_stack(t_stack *stack);
+
+void	sort_simple(t_stack **stack_a);
+void	sort_medium(t_stack **stack_a, t_stack **stack_b);
+void	sort_complex(t_stack **stack_a, t_stack **stack_b);
+void	sort_adaptive(t_stack **stack_a, t_stack **stack_b);
+
 void	pa(t_stack **stack_a, t_stack **stack_b);
 void	pb(t_stack **stack_a, t_stack **stack_b);
 void	ra(t_stack **stack_a);

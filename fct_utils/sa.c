@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   sa.c                                               :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: enviale <enviale@student.42.fr>            +#+  +:+       +#+        */
+/*   By: blume <blume@student.42.fr>                +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/24 16:09:57 by enviale           #+#    #+#             */
-/*   Updated: 2026/12/04 15:40:56 by enviale          ###   ########.fr       */
+/*   Updated: 2026/12/05 21:18:32 by blume            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,12 +14,14 @@
 
 void	sa(t_stack **stack_a)
 {
-	int	tmp_content;
+	int	tmp;
 
-	if (!stack_a || !*stack_a || !(*stack_a)->next)
+	if (!stack_a || !*stack_a)
 		return ;
-	tmp_content = (*stack_a)->content;
+	if (!(*stack_a)->next)
+		return ;
+	tmp = (*stack_a)->content;
 	(*stack_a)->content = (*stack_a)->next->content;
-	(*stack_a)->next->content = tmp_content;
-	write(1, "sa\n", 3);
+	(*stack_a)->next->content = tmp;
+	ft_printf("sa\n");
 }

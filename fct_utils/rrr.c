@@ -3,32 +3,35 @@
 /*                                                        :::      ::::::::   */
 /*   rrr.c                                              :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: enviale <enviale@student.42.fr>            +#+  +:+       +#+        */
+/*   By: blume <blume@student.42.fr>                +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/24 14:05:41 by enviale           #+#    #+#             */
-/*   Updated: 2026/12/05 10:43:50 by enviale          ###   ########.fr       */
+/*   Updated: 2026/12/05 21:18:10 by blume            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../push_swap.h"
 
+static void	reverse_r(t_stack **stack)
+{
+	t_stack	*tmp;
+	t_stack	*last;
+
+	if (!stack || ft_stacksize(*stack) < 2)
+		return ;
+	last = ft_stacklast(*stack);
+	tmp = *stack;
+	last->prev->next = NULL;
+	last->prev = NULL;
+	last->next = tmp;
+	tmp->prev = last;
+	*stack = last;
+}
+
 void	rrr(t_stack **stack_a, t_stack **stack_b)
 {
-	t_stack	*tmp_stack_a;
-	t_stack	*tmp_stack_b;
-
-	if (!stack_a || !*stack_a || !(*stack_a)->next)
-		return ;
-	tmp_stack_a = ft_stacklast(*stack_a);
-	tmp_stack_a->prev->next = NULL;
-	tmp_stack_a->prev = NULL;
-	ft_stackadd_front(stack_a, tmp_stack_a);
-	if (!stack_b || !*stack_b || !(*stack_b)->next)
-		return ;
-	tmp_stack_b = ft_stacklast(*stack_b);
-	tmp_stack_b->prev->next = NULL;
-	tmp_stack_b->prev = NULL;
-	ft_stackadd_front(stack_b, tmp_stack_b);
+	reverse_r(stack_a);
+	reverse_r(stack_b);
 	ft_printf("rrr\n");
 }
 
