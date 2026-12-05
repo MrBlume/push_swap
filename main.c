@@ -6,7 +6,7 @@
 /*   By: enviale <enviale@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/24 14:05:29 by enviale           #+#    #+#             */
-/*   Updated: 2026/12/04 10:43:47 by enviale          ###   ########.fr       */
+/*   Updated: 2026/12/05 11:13:03 by enviale          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -24,19 +24,15 @@ void	choose_algo(int flag_count)
 		ft_printf("adaptative_prgm()\n");
 }
 
-int	main(int argc, char *argv[])
+int	utils4main(int argc, char *argv[])
 {
-	int		i;
-	int		flag_count;
-	int		is_flag_set;
-	t_stack	*stack_a;
-	t_stack	*stack_b;
+	int	i;
+	int	flag_count;
+	int	is_flag_set;
 
 	i = 1;
 	flag_count = 4;
 	is_flag_set = 0;
-	stack_a = NULL;
-	stack_b = NULL;
 	while (i != argc)
 	{
 		if (ft_strncmp(argv[i], "--", 2) == 0 && is_flag_set == 0)
@@ -54,4 +50,14 @@ int	main(int argc, char *argv[])
 	}
 	choose_algo(flag_count);
 	return (0);
+}
+
+int	main(int argc, char *argv[])
+{
+	t_stack	*stack_a;
+	t_stack	*stack_b;
+
+	stack_a = NULL;
+	stack_b = NULL;
+	return (utils4main(argc, argv));
 }
