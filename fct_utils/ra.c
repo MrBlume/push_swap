@@ -6,56 +6,62 @@
 /*   By: enviale <enviale@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/24 14:05:32 by enviale           #+#    #+#             */
-/*   Updated: 2026/12/04 15:57:41 by enviale          ###   ########.fr       */
+/*   Updated: 2026/12/05 09:44:00 by enviale          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../push_swap.h"
 
-void	print_stack(t_stack *stack)
-{
-	ft_putstr_fd("stack : ", 2);
-	while (stack)
-	{
-		ft_putnbr_fd(stack->content, 2);
-		write(1, " ", 1);
-		stack = stack->next;
-	}
-	write(1, "\n", 1);
-}
-
 void	ra(t_stack **stack_a)
 {
+	t_stack	*tmp_stack;
+
 	if (!stack_a || !*stack_a || !(*stack_a)->next)
 		return ;
+	tmp_stack = (*stack_a);
+	*stack_a = (*stack_a)->next;
+	ft_stackadd_back(stack_a, tmp_stack);
+	tmp_stack->next = NULL;
 	ft_printf("ra\n");
 }
 
-int	main(void)
-{
-	t_stack	b1;
-	t_stack	b2;
-	t_stack	b3;
-	t_stack	b4;
-	t_stack	*stack_a;
+// void	print_stack(t_stack *stack)
+// {
+// 	ft_putstr_fd("stack : ", 2);
+// 	while (stack)
+// 	{
+// 		ft_putnbr_fd(stack->content, 2);
+// 		write(1, " ", 1);
+// 		stack = stack->next;
+// 	}
+// 	write(1, "\n", 1);
+// }
 
-	b1.content = 10;
-	b2.content = 20;
-	b3.content = 30;
-	b4.content = 40;
-	b1.prev = NULL;
-	b1.next = &b2;
-	b2.prev = &b1;
-	b2.next = &b3;
-	b3.prev = &b2;
-	b3.next = &b4;
-	b4.prev = &b3;
-	b4.next = NULL;
-	stack_a = &b1;
-	ft_printf("Avant :\n");
-	print_stack(stack_a);
-	ra(&stack_a);
-	ft_printf("Apres :\n");
-	print_stack(stack_a);
-	return (0);
-}
+// int	main(void)
+// {
+// 	t_stack	b1;
+// 	t_stack	b2;
+// 	t_stack	b3;
+// 	t_stack	b4;
+// 	t_stack	*stack_a;
+
+// 	b1.content = 10;
+// 	b2.content = 20;
+// 	b3.content = 30;
+// 	b4.content = 40;
+// 	b1.prev = NULL;
+// 	b1.next = &b2;
+// 	b2.prev = &b1;
+// 	b2.next = &b3;
+// 	b3.prev = &b2;
+// 	b3.next = &b4;
+// 	b4.prev = &b3;
+// 	b4.next = NULL;
+// 	stack_a = &b1;
+// 	ft_printf("Avant :\n");
+// 	print_stack(stack_a);
+// 	ra(&stack_a);
+// 	ft_printf("Apres :\n");
+// 	print_stack(stack_a);
+// 	return (0);
+// }

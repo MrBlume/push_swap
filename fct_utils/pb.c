@@ -6,7 +6,7 @@
 /*   By: enviale <enviale@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/24 14:05:33 by enviale           #+#    #+#             */
-/*   Updated: 2026/12/04 15:54:38 by enviale          ###   ########.fr       */
+/*   Updated: 2026/12/05 09:34:37 by enviale          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,13 +14,12 @@
 
 void	pb(t_stack **stack_a, t_stack **stack_b)
 {
-	int	*tmp;
+	t_stack	*tmp_stack;
 
 	if (!stack_a || !*stack_a || !(*stack_a)->next)
 		return ;
-	tmp = ft_stacknew(0);
-	ft_stackadd_front(stack_b, tmp);
-	(*stack_b)->content = (*stack_a)->content;
+	tmp_stack = (*stack_a);
 	*stack_a = (*stack_a)->next;
+	ft_stackadd_front(stack_b, tmp_stack);
 	ft_printf("pb\n");
 }
