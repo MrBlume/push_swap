@@ -6,7 +6,7 @@
 /*   By: enviale <enviale@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/27 13:27:51 by enviale           #+#    #+#             */
-/*   Updated: 2026/12/04 10:43:04 by enviale          ###   ########.fr       */
+/*   Updated: 2026/12/05 11:00:47 by enviale          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -71,21 +71,17 @@ int	is_there_doublons(char **tab)
 {
 	int	j;
 	int	i;
-	int	count;
 
 	i = 0;
-	j = 1;
-	count = 1;
 	while (tab[i])
 	{
+		j = i + 1;
 		while (tab[j])
 		{
 			if (ft_atoi(tab[i]) == ft_atoi(tab[j]))
 				return (ft_printf("erreur doublons\n"), -1);
 			j++;
 		}
-		count++;
-		j = count;
 		i++;
 	}
 	return (1);
