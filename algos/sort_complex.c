@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   sort_complex.c                                     :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: blume <blume@student.42.fr>                +#+  +:+       +#+        */
+/*   By: enviale <enviale@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2026/11/24 10:42:46 by blume             #+#    #+#             */
-/*   Updated: 2026/12/05 20:34:03 by blume            ###   ########.fr       */
+/*   Created: 2026/11/24 10:42:46 by enviale           #+#    #+#             */
+/*   Updated: 2026/12/07 12:59:53 by enviale          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -29,7 +29,8 @@ void	sort_complex(t_stack **stack_a, t_stack **stack_b)
 	int	bit;
 	int	i;
 
-	if (!stack_a || !*stack_a || ft_stacksize(*stack_a) <= 1 || is_sorted(*stack_a))
+	if (!stack_a || !*stack_a || ft_stacksize(*stack_a) <= 1
+		|| is_sorted(*stack_a))
 		return ;
 	size = ft_stacksize(*stack_a);
 	max_bits = get_max_bits(size - 1);
@@ -37,13 +38,12 @@ void	sort_complex(t_stack **stack_a, t_stack **stack_b)
 	while (bit < max_bits && !is_sorted(*stack_a))
 	{
 		i = 0;
-		while (i < size)
+		while (i++ < size)
 		{
 			if ((((*stack_a)->content >> bit) & 1) == 0)
 				pb(stack_a, stack_b);
 			else
 				ra(stack_a);
-			i++;
 		}
 		while (*stack_b)
 			pa(stack_a, stack_b);

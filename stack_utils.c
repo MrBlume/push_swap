@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   stack_utils.c                                      :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: blume <blume@student.42.fr>                +#+  +:+       +#+        */
+/*   By: enviale <enviale@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/24 16:10:49 by enviale           #+#    #+#             */
-/*   Updated: 2026/12/05 21:12:46 by blume            ###   ########.fr       */
+/*   Updated: 2026/12/07 13:08:58 by enviale          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -74,34 +74,4 @@ t_stack	*ft_stacknew(int content)
 	stack->next = NULL;
 	stack->prev = NULL;
 	return (stack);
-}
-
-int	ft_stacksize(const t_stack *stack)
-{
-	unsigned int	i;
-
-	i = 0;
-	while (stack)
-	{
-		stack = stack->next;
-		i++;
-	}
-	return (i);
-}
-
-void	stack_clear(t_stack **stack)
-{
-	t_stack	*current;
-	t_stack	*next_node;
-
-	if (!stack || !*stack)
-		return ;
-	current = *stack;
-	while (current)
-	{
-		next_node = current->next;
-		free(current);
-		current = next_node;
-	}
-	*stack = NULL;
 }

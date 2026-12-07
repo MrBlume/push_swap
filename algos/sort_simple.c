@@ -3,15 +3,14 @@
 /*                                                        :::      ::::::::   */
 /*   sort_simple.c                                      :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: blume <blume@student.42.fr>                +#+  +:+       +#+        */
+/*   By: enviale <enviale@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2026/11/24 10:41:49 by blume             #+#    #+#             */
-/*   Updated: 2026/12/05 21:10:45 by blume            ###   ########.fr       */
+/*   Created: 2026/11/24 10:41:49 by enviale           #+#    #+#             */
+/*   Updated: 2026/12/07 11:48:42 by enviale          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../push_swap.h"
-
 
 static int	check(t_stack **a, size_t len)
 {

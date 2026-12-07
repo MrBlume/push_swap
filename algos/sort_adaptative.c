@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   sort_adaptative.c                                  :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: blume <blume@student.42.fr>                +#+  +:+       +#+        */
+/*   By: enviale <enviale@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2026/11/24 10:43:56 by blume             #+#    #+#             */
-/*   Updated: 2026/12/05 21:43:26 by blume            ###   ########.fr       */
+/*   Created: 2026/11/24 10:43:56 by enviale           #+#    #+#             */
+/*   Updated: 2026/12/07 12:56:52 by enviale          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -64,15 +64,16 @@ double	compute_disorder(const t_stack *stack_a)
 		}
 		outer = outer->next;
 	}
-	total_pairs = ((long)n * (long)(n - 1)) / 2;
-	return ((double)inversions / (double)total_pairs);
+	total_pairs = ((long) n * (long)(n - 1)) / 2;
+	return ((double) inversions / (double) total_pairs);
 }
 
 void	sort_adaptive(t_stack **stack_a, t_stack **stack_b)
 {
 	double	disorder;
 
-	if (!stack_a || !*stack_a || ft_stacksize(*stack_a) <= 1 || is_sorted(*stack_a))
+	if (!stack_a || !*stack_a || ft_stacksize(*stack_a) <= 1
+		|| is_sorted(*stack_a))
 		return ;
 	disorder = compute_disorder(*stack_a);
 	if (disorder < 0.2)

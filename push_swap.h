@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   push_swap.h                                        :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: blume <blume@student.42.fr>                +#+  +:+       +#+        */
+/*   By: enviale <enviale@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/24 14:07:54 by enviale           #+#    #+#             */
-/*   Updated: 2026/12/05 21:16:08 by blume            ###   ########.fr       */
+/*   Updated: 2026/12/07 11:44:28 by enviale          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -29,8 +29,8 @@ void	free_split(char **tab);
 int		int_only_checker(char *str);
 int		atoi_check(const char *str);
 int		checker(char *str);
-int	is_there_doublons(const t_stack *stack, int value);
-int	parse_and_push_str(t_stack **stack_a, char *str);
+int		is_there_doublons(const t_stack *stack, int value);
+int		parse_and_push_str(t_stack **stack_a, char *str);
 
 int		utils4main(int argc, char *argv[], t_stack **stack_a);
 int		choose_algo(t_stack **a, t_stack **b, int flag_count);

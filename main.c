@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   main.c                                             :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: blume <blume@student.42.fr>                +#+  +:+       +#+        */
+/*   By: enviale <enviale@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/24 14:05:29 by enviale           #+#    #+#             */
-/*   Updated: 2026/12/05 21:31:17 by blume            ###   ########.fr       */
+/*   Updated: 2026/12/07 13:14:21 by enviale          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -70,7 +70,7 @@ int	utils4main(int argc, char *argv[], t_stack **stack_a)
 		if (ft_strncmp(argv[i], "--", 2) == 0 && is_flag_set == 0)
 		{
 			flag = flag_checker(argv[i]);
-			if (flag== -1)
+			if (flag == -1)
 				return (ft_printf("Error\n"), -1);
 			if (flag >= 1 && flag <= 5)
 				is_flag_set = 1;

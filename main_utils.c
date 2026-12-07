@@ -3,32 +3,14 @@
 /*                                                        :::      ::::::::   */
 /*   main_utils.c                                       :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: blume <blume@student.42.fr>                +#+  +:+       +#+        */
+/*   By: enviale <enviale@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/27 13:27:51 by enviale           #+#    #+#             */
-/*   Updated: 2026/12/05 21:32:56 by blume            ###   ########.fr       */
+/*   Updated: 2026/12/07 13:15:05 by enviale          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "push_swap.h"
-
-int	strcmp_check(const char *s1, const char *s2)
-{
-	unsigned char	*d1;
-	unsigned char	*d2;
-	int				i;
-
-	d1 = (unsigned char *) s1;
-	d2 = (unsigned char *) s2;
-	i = 0;
-	while (d1[i] || d2[i])
-	{
-		if (d1[i] != d2[i])
-			return (0);
-		i++;
-	}
-	return (1);
-}
 
 int	is_there_doublons(const t_stack *stack, int value)
 {
