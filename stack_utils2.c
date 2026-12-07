@@ -6,7 +6,7 @@
 /*   By: enviale <enviale@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/07 13:09:01 by enviale           #+#    #+#             */
-/*   Updated: 2026/12/07 13:09:49 by enviale          ###   ########.fr       */
+/*   Updated: 2026/12/07 16:16:54 by enviale          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -40,4 +40,11 @@ void	stack_clear(t_stack **stack)
 		current = next_node;
 	}
 	*stack = NULL;
+}
+
+void	bench_clear(t_bench *bench)
+{
+	if (!bench)
+		return ;
+	free(bench);
 }

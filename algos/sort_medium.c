@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   sort_medium.c                                      :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: blume <blume@student.42.fr>                +#+  +:+       +#+        */
+/*   By: enviale <enviale@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/24 10:42:25 by blume             #+#    #+#             */
-/*   Updated: 2026/12/05 21:47:16 by blume            ###   ########.fr       */
+/*   Updated: 2026/12/07 18:06:45 by enviale          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -46,7 +46,8 @@ static int	get_bucket_size(int len)
 	return (size + 12);
 }
 
-static void	push_buckets_to_b(t_stack **a, t_stack **b, int bucket_size)
+static void	push_buckets_to_b(t_stack **a, t_stack **b,
+	int bucket_size, t_bench *bench)
 {
 	int	pushed;
 	int	limit;
@@ -57,19 +58,19 @@ static void	push_buckets_to_b(t_stack **a, t_stack **b, int bucket_size)
 	{
 		if ((*a)->idx < limit)
 		{
-			pb(a, b);
+			pb(a, b, bench);
 			pushed++;
 			if (*b && (*b)->idx < limit - (bucket_size / 2))
-				rb(b);
+				rb(b, bench);
 			if (pushed >= limit)
 				limit += bucket_size;
 		}
 		else
-			ra(a);
+			ra(a, bench);
 	}
 }
 
-static void	pull_max_to_a(t_stack **a, t_stack **b)
+static void	pull_max_to_a(t_stack **a, t_stack **b, t_bench *bench)
 {
 	int	target;
 	int	pos;
@@ -78,13 +79,13 @@ static void	pull_max_to_a(t_stack **a, t_stack **b)
 	while (*b)
 	{
 		pos = find_idx_pos(*b, target);
-		bring_pos_to_top_b(b, pos);
-		pa(a, b);
+		bring_pos_to_top_b(b, pos, bench);
+		pa(a, b, bench);
 		target--;
 	}
 }
 
-void	sort_medium(t_stack **stack_a, t_stack **stack_b)
+void	sort_medium(t_stack **stack_a, t_stack **stack_b, t_bench *bench)
 {
 	int	len;
 	int	bucket_size;
@@ -96,6 +97,6 @@ void	sort_medium(t_stack **stack_a, t_stack **stack_b)
 		return ;
 	assign_indices(*stack_a);
 	bucket_size = get_bucket_size(len);
-	push_buckets_to_b(stack_a, stack_b, bucket_size);
-	pull_max_to_a(stack_a, stack_b);
+	push_buckets_to_b(stack_a, stack_b, bucket_size, bench);
+	pull_max_to_a(stack_a, stack_b, bench);
 }

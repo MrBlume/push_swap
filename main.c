@@ -6,7 +6,7 @@
 /*   By: enviale <enviale@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/24 14:05:29 by enviale           #+#    #+#             */
-/*   Updated: 2026/12/07 13:14:21 by enviale          ###   ########.fr       */
+/*   Updated: 2026/12/07 18:11:02 by enviale          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -38,49 +38,48 @@ static int	append_arg_to_stack(t_stack **stack_a, const char *arg)
 	return (free_split(tab), 0);
 }
 
-int	choose_algo(t_stack **a, t_stack **b, int flag)
+static int	handle_flag(char *arg, int *flag, t_bench *bench)
 {
-	if (is_sorted(*a))
-		return (0);
-	index_stack(*a);
-	if (flag == 1)
-		sort_simple(a);
-	else if (flag == 2)
-		sort_medium(a, b);
-	else if (flag == 3)
-		sort_complex(a, b);
-	else if (flag == 4)
-		sort_adaptive(a, b);
-	else if (flag == 5)
-		sort_adaptive(a, b);
+	int	f;
+
+	f = flag_checker(arg);
+	if (f == -1)
+		return (-1);
+	if (f == 5)
+	{
+		if (bench->active)
+			return (-1);
+		bench->active = 1;
+	}
+	else
+	{
+		if (*flag != 0)
+			return (-1);
+		*flag = f;
+	}
 	return (0);
 }
 
-int	utils4main(int argc, char *argv[], t_stack **stack_a)
+int	utils4main(int argc, char *argv[], t_stack **stack_a, t_bench *bench)
 {
 	int	i;
 	int	flag;
-	int	is_flag_set;
 
 	i = 1;
-	flag = 4;
-	is_flag_set = 0;
+	flag = 0;
 	while (i < argc)
 	{
-		if (ft_strncmp(argv[i], "--", 2) == 0 && is_flag_set == 0)
+		if (ft_strncmp(argv[i], "--", 2) == 0)
 		{
-			flag = flag_checker(argv[i]);
-			if (flag == -1)
+			if (handle_flag(argv[i], &flag, bench) == -1)
 				return (ft_printf("Error\n"), -1);
-			if (flag >= 1 && flag <= 5)
-				is_flag_set = 1;
-			i++;
 		}
 		else if (append_arg_to_stack(stack_a, argv[i]) == -1)
 			return (ft_printf("Error\n"), -1);
-		else
-			i++;
+		i++;
 	}
+	if (flag == 0)
+		flag = 4;
 	return (flag);
 }
 
@@ -89,15 +88,22 @@ int	main(int argc, char *argv[])
 	t_stack	*stack_a;
 	t_stack	*stack_b;
 	int		flag;
+	t_bench	*bench;
 
 	if (argc == 1)
 		return (0);
 	stack_a = NULL;
 	stack_b = NULL;
-	flag = utils4main(argc, argv, &stack_a);
+	bench = malloc(sizeof(t_bench));
+	if (!bench)
+		return (-1);
+	flag = utils4main(argc, argv, &stack_a, bench);
 	if (flag == -1)
-		return (stack_clear(&stack_a), stack_clear(&stack_b), 1);
+		return (bench_clear(bench), stack_clear(&stack_a),
+			stack_clear(&stack_b), 1);
 	if (stack_a)
-		choose_algo(&stack_a, &stack_b, flag);
-	return (stack_clear(&stack_a), stack_clear(&stack_b), 0);
+		choose_algo(&stack_a, &stack_b, flag, bench);
+	print_bench(bench);
+	return (bench_clear(bench), stack_clear(&stack_a),
+		stack_clear(&stack_b), 0);
 }

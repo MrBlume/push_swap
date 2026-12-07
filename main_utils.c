@@ -6,7 +6,7 @@
 /*   By: enviale <enviale@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/27 13:27:51 by enviale           #+#    #+#             */
-/*   Updated: 2026/12/07 13:15:05 by enviale          ###   ########.fr       */
+/*   Updated: 2026/12/07 18:09:24 by enviale          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -21,21 +21,6 @@ int	is_there_doublons(const t_stack *stack, int value)
 		stack = stack->next;
 	}
 	return (0);
-}
-
-void	free_split(char **tab)
-{
-	int	i;
-
-	if (!tab)
-		return ;
-	i = 0;
-	while (tab[i])
-	{
-		free(tab[i]);
-		i++;
-	}
-	free(tab);
 }
 
 int	int_only_checker(char *str)
@@ -92,4 +77,32 @@ int	flag_checker(char *str)
 	else if (strcmp_check(str, "--bench"))
 		return (5);
 	return (-1);
+}
+
+int	choose_algo(t_stack **a, t_stack **b, int flag, t_bench *bench)
+{
+	if (is_sorted(*a))
+		return (0);
+	index_stack(*a);
+	if (flag == 1)
+	{
+		bench->strategy = "simple / O(n²)";
+		sort_simple(a, bench);
+	}
+	else if (flag == 2)
+	{
+		bench->strategy = "medium / O(n√n)";
+		sort_medium(a, b, bench);
+	}
+	else if (flag == 3)
+	{
+		bench->strategy = "complex / O(n log n)";
+		sort_complex(a, b, bench);
+	}
+	else if (flag == 4)
+	{
+		bench->strategy = "adaptive";
+		sort_adaptive(a, b, bench);
+	}
+	return (0);
 }

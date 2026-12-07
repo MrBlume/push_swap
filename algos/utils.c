@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   utils.c                                            :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: blume <blume@student.42.fr>                +#+  +:+       +#+        */
+/*   By: enviale <enviale@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/05 14:51:49 by blume             #+#    #+#             */
-/*   Updated: 2026/12/05 17:13:38 by blume            ###   ########.fr       */
+/*   Updated: 2026/12/07 16:47:55 by enviale          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -73,7 +73,7 @@ int	find_idx_pos(const t_stack *s, int find_max)
 	return (best_pos);
 }
 
-void	bring_pos_to_top_a(t_stack **stack_a, int pos)
+void	bring_pos_to_top_a(t_stack **stack_a, int pos, t_bench *bench)
 {
 	int	size;
 
@@ -83,17 +83,17 @@ void	bring_pos_to_top_a(t_stack **stack_a, int pos)
 	if (pos <= size / 2)
 	{
 		while (pos-- > 0)
-			ra(stack_a);
+			ra(stack_a, bench);
 	}
 	else
 	{
 		pos = size - pos;
 		while (pos-- > 0)
-			rra(stack_a);
+			rra(stack_a, bench);
 	}
 }
 
-void	bring_pos_to_top_b(t_stack **b, int pos)
+void	bring_pos_to_top_b(t_stack **b, int pos, t_bench *bench)
 {
 	int	len;
 
@@ -103,12 +103,12 @@ void	bring_pos_to_top_b(t_stack **b, int pos)
 	if (pos <= len / 2)
 	{
 		while (pos-- > 0)
-			rb(b);
+			rb(b, bench);
 	}
 	else
 	{
 		pos = len - pos;
 		while (pos-- > 0)
-			rrb(b);
+			rrb(b, bench);
 	}
 }

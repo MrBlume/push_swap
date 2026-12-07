@@ -11,7 +11,7 @@ PRINTF		= $(PRINTF_DIR)/libftprintf.a
 
 INCLUDES	= -I includes -I $(LIBFT_DIR) -I $(PRINTF_DIR)
 
-SRCS		= main.c main_utils.c main_utils2.c stack_utils.c stack_utils2.c algos/sort_simple.c algos/sort_medium.c algos/sort_complex.c algos/sort_adaptative.c algos/utils.c fct_utils/pa.c fct_utils/pb.c fct_utils/ra.c fct_utils/rb.c fct_utils/rr.c fct_utils/rra.c fct_utils/rrb.c fct_utils/rrr.c fct_utils/sa.c fct_utils/sb.c fct_utils/ss.c
+SRCS		= main.c main_utils.c main_utils2.c stack_utils.c stack_utils2.c bench_utils.c algos/sort_simple.c algos/sort_medium.c algos/sort_complex.c algos/sort_adaptative.c algos/utils.c fct_utils/pa.c fct_utils/pb.c fct_utils/ra.c fct_utils/rb.c fct_utils/rr.c fct_utils/rra.c fct_utils/rrb.c fct_utils/rrr.c fct_utils/sa.c fct_utils/sb.c fct_utils/ss.c
 OBJS		= $(SRCS:.c=.o)
 
 all: $(NAME)

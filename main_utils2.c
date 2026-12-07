@@ -6,7 +6,7 @@
 /*   By: enviale <enviale@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/28 09:50:01 by enviale           #+#    #+#             */
-/*   Updated: 2026/12/07 13:15:17 by enviale          ###   ########.fr       */
+/*   Updated: 2026/12/07 18:09:15 by enviale          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -55,4 +55,19 @@ int	strcmp_check(const char *s1, const char *s2)
 		i++;
 	}
 	return (1);
+}
+
+void	free_split(char **tab)
+{
+	int	i;
+
+	if (!tab)
+		return ;
+	i = 0;
+	while (tab[i])
+	{
+		free(tab[i]);
+		i++;
+	}
+	free(tab);
 }

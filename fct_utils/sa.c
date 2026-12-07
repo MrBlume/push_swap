@@ -3,16 +3,16 @@
 /*                                                        :::      ::::::::   */
 /*   sa.c                                               :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: blume <blume@student.42.fr>                +#+  +:+       +#+        */
+/*   By: enviale <enviale@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/24 16:09:57 by enviale           #+#    #+#             */
-/*   Updated: 2026/12/05 21:18:32 by blume            ###   ########.fr       */
+/*   Updated: 2026/12/07 18:07:30 by enviale          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../push_swap.h"
 
-void	sa(t_stack **stack_a)
+void	sa(t_stack **stack_a, t_bench *bench)
 {
 	int	tmp;
 
@@ -23,5 +23,10 @@ void	sa(t_stack **stack_a)
 	tmp = (*stack_a)->content;
 	(*stack_a)->content = (*stack_a)->next->content;
 	(*stack_a)->next->content = tmp;
+	if (bench->active == 1)
+	{
+		bench->total_ops += 1;
+		bench->total_sa += 1;
+	}
 	ft_printf("sa\n");
 }

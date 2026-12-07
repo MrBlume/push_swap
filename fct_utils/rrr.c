@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   rrr.c                                              :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: blume <blume@student.42.fr>                +#+  +:+       +#+        */
+/*   By: enviale <enviale@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/24 14:05:41 by enviale           #+#    #+#             */
-/*   Updated: 2026/12/05 21:18:10 by blume            ###   ########.fr       */
+/*   Updated: 2026/12/07 18:07:33 by enviale          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -28,10 +28,15 @@ static void	reverse_r(t_stack **stack)
 	*stack = last;
 }
 
-void	rrr(t_stack **stack_a, t_stack **stack_b)
+void	rrr(t_stack **stack_a, t_stack **stack_b, t_bench *bench)
 {
 	reverse_r(stack_a);
 	reverse_r(stack_b);
+	if (bench->active == 1)
+	{
+		bench->total_ops += 1;
+		bench->total_rrr += 1;
+	}
 	ft_printf("rrr\n");
 }
 

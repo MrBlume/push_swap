@@ -3,16 +3,16 @@
 /*                                                        :::      ::::::::   */
 /*   pa.c                                               :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: blume <blume@student.42.fr>                +#+  +:+       +#+        */
+/*   By: enviale <enviale@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/24 14:05:31 by enviale           #+#    #+#             */
-/*   Updated: 2026/12/05 21:12:13 by blume            ###   ########.fr       */
+/*   Updated: 2026/12/07 18:07:56 by enviale          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../push_swap.h"
 
-void	pa(t_stack **stack_a, t_stack **stack_b)
+void	pa(t_stack **stack_a, t_stack **stack_b, t_bench *bench)
 {
 	t_stack	*tmp;
 
@@ -27,6 +27,11 @@ void	pa(t_stack **stack_a, t_stack **stack_b)
 	if (*stack_a)
 		(*stack_a)->prev = tmp;
 	*stack_a = tmp;
+	if (bench->active == 1)
+	{
+		bench->total_ops += 1;
+		bench->total_pa += 1;
+	}
 	ft_printf("pa\n");
 }
 

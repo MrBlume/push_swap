@@ -6,7 +6,7 @@
 /*   By: enviale <enviale@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/24 10:42:46 by enviale           #+#    #+#             */
-/*   Updated: 2026/12/07 12:59:53 by enviale          ###   ########.fr       */
+/*   Updated: 2026/12/07 17:03:09 by enviale          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -22,7 +22,7 @@ static int	get_max_bits(int max_val)
 	return (bits);
 }
 
-void	sort_complex(t_stack **stack_a, t_stack **stack_b)
+void	sort_complex(t_stack **stack_a, t_stack **stack_b, t_bench *bench)
 {
 	int	max_bits;
 	int	size;
@@ -41,12 +41,12 @@ void	sort_complex(t_stack **stack_a, t_stack **stack_b)
 		while (i++ < size)
 		{
 			if ((((*stack_a)->content >> bit) & 1) == 0)
-				pb(stack_a, stack_b);
+				pb(stack_a, stack_b, bench);
 			else
-				ra(stack_a);
+				ra(stack_a, bench);
 		}
 		while (*stack_b)
-			pa(stack_a, stack_b);
+			pa(stack_a, stack_b, bench);
 		bit++;
 	}
 }

@@ -3,16 +3,16 @@
 /*                                                        :::      ::::::::   */
 /*   rb.c                                               :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: blume <blume@student.42.fr>                +#+  +:+       +#+        */
+/*   By: enviale <enviale@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/04 10:40:46 by enviale           #+#    #+#             */
-/*   Updated: 2026/12/05 21:17:05 by blume            ###   ########.fr       */
+/*   Updated: 2026/12/07 18:07:46 by enviale          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../push_swap.h"
 
-void	rb(t_stack **stack_b)
+void	rb(t_stack **stack_b, t_bench *bench)
 {
 	t_stack	*tmp;
 
@@ -24,6 +24,11 @@ void	rb(t_stack **stack_b)
 	tmp->next = NULL;
 	tmp->prev = ft_stacklast(*stack_b);
 	tmp->prev->next = tmp;
+	if (bench->active == 1)
+	{
+		bench->total_ops += 1;
+		bench->total_rb += 1;
+	}
 	ft_printf("rb\n");
 }
 
