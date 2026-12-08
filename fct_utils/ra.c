@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   ra.c                                               :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: enviale <enviale@student.42.fr>            +#+  +:+       +#+        */
+/*   By: blume <blume@student.42.fr>                +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/24 14:05:32 by enviale           #+#    #+#             */
-/*   Updated: 2026/12/07 18:07:49 by enviale          ###   ########.fr       */
+/*   Updated: 2026/12/08 14:18:35 by blume            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -29,7 +29,7 @@ void	ra(t_stack **stack_a, t_bench *bench)
 		bench->total_ops += 1;
 		bench->total_ra += 1;
 	}
-	ft_printf("ra\n");
+	write(1, "ra\n", 3);
 }
 
 // void	print_stack(t_stack *stack)

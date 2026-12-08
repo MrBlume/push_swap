@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   sb.c                                               :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: enviale <enviale@student.42.fr>            +#+  +:+       +#+        */
+/*   By: blume <blume@student.42.fr>                +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/24 14:05:42 by enviale           #+#    #+#             */
-/*   Updated: 2026/12/07 18:07:24 by enviale          ###   ########.fr       */
+/*   Updated: 2026/12/08 14:19:49 by blume            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -28,5 +28,5 @@ void	sb(t_stack **stack_b, t_bench *bench)
 		bench->total_ops += 1;
 		bench->total_sb += 1;
 	}
-	ft_printf("sb\n");
+	write(1, "sb\n", 3);
 }
