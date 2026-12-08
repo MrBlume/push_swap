@@ -6,12 +6,11 @@
 /*   By: blume <blume@student.42.fr>                +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/07 17:13:06 by enviale           #+#    #+#             */
-/*   Updated: 2026/12/08 13:58:48 by blume            ###   ########.fr       */
+/*   Updated: 2026/12/08 14:00:10 by blume            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "push_swap.h"
-#include "stdio.h"
 
 void	print_bench(t_bench *bench)
 {
