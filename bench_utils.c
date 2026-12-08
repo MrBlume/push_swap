@@ -6,7 +6,7 @@
 /*   By: enviale <enviale@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/07 17:13:06 by enviale           #+#    #+#             */
-/*   Updated: 2026/12/08 14:05:18 by enviale          ###   ########.fr       */
+/*   Updated: 2026/12/08 14:31:56 by enviale          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -15,8 +15,8 @@
 void	print_bench(t_bench *bench)
 {
 	ft_printf("[bench] disorder: %d.%d",
-       bench->disorder / 100,bench->disorder % 100);
-	if(bench->disorder %100 == 0)
+		bench->disorder / 100, bench->disorder % 100);
+	if (bench->disorder % 100 == 0)
 		ft_printf("0");
 	ft_printf("%%\n");
 	ft_printf("[bench] strategy: %s\n", bench->strategy);

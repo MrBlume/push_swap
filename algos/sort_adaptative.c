@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   sort_adaptative.c                                  :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: blume <blume@student.42.fr>                +#+  +:+       +#+        */
+/*   By: enviale <enviale@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/24 10:43:56 by enviale           #+#    #+#             */
-/*   Updated: 2026/12/08 13:56:41 by blume            ###   ########.fr       */
+/*   Updated: 2026/12/08 14:29:44 by enviale          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -68,7 +68,8 @@ double	compute_disorder(const t_stack *stack_a)
 	return ((double) inversions / (double) total_pairs);
 }
 
-void	sort_adaptive(t_stack **stack_a, t_stack **stack_b, double disorder, t_bench *bench)
+void	sort_adaptive(t_stack **stack_a, t_stack **stack_b,
+	double disorder, t_bench *bench)
 {
 	if (!stack_a || !*stack_a || ft_stacksize(*stack_a) <= 1
 		|| is_sorted(*stack_a))
