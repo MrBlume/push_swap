@@ -6,7 +6,7 @@
 /*   By: enviale <enviale@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/24 10:43:56 by enviale           #+#    #+#             */
-/*   Updated: 2026/12/08 13:24:17 by enviale          ###   ########.fr       */
+/*   Updated: 2026/12/08 13:34:34 by enviale          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -77,10 +77,20 @@ void	sort_adaptive(t_stack **stack_a, t_stack **stack_b, t_bench *bench)
 		|| is_sorted(*stack_a))
 		return ;
 	disorder = compute_disorder(*stack_a, bench);
+	bench->active_adaptive =1;
 	if (disorder < 0.2)
+	{
 		sort_simple(stack_a, bench);
+		ft_printf("[bench] strategy: Adaptive / O(n²)\n");
+	}
 	else if (disorder < 0.5)
+	{
 		sort_medium(stack_a, stack_b, bench);
+		ft_printf("[bench] strategy: Adaptive / O(n√n)\n");
+	}
 	else
+	{
 		sort_complex(stack_a, stack_b, bench);
+		ft_printf("[bench] strategy: Adaptive / O(n log n)\n");
+	}
 }
