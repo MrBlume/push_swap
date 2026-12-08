@@ -6,7 +6,7 @@
 /*   By: enviale <enviale@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/27 13:27:51 by enviale           #+#    #+#             */
-/*   Updated: 2026/12/08 15:03:51 by enviale          ###   ########.fr       */
+/*   Updated: 2026/12/08 16:35:35 by enviale          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -87,7 +87,7 @@ int	choose_algo(t_stack **a, t_stack **b, int flag, t_bench *bench)
 		return (0);
 	index_stack(*a);
 	disorder = compute_disorder(*a);
-	bench->disorder = disorder * 10000;
+	bench->disorder = disorder * 10000 + 0.5;
 	if (flag == 1)
 	{
 		bench->strategy = "simple / O(n²)";

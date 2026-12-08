@@ -6,7 +6,7 @@
 /*   By: enviale <enviale@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/24 14:07:54 by enviale           #+#    #+#             */
-/*   Updated: 2026/12/08 14:32:39 by enviale          ###   ########.fr       */
+/*   Updated: 2026/12/08 16:35:32 by enviale          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -27,6 +27,7 @@ typedef struct s_bench
 {
 	int		active;
 	int		disorder;
+	int		float_disorder;
 	char	*strategy;
 	int		total_ops;
 	int		total_pa;
