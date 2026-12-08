@@ -6,7 +6,7 @@
 /*   By: blume <blume@student.42.fr>                +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/24 10:43:56 by enviale           #+#    #+#             */
-/*   Updated: 2026/12/08 13:42:23 by blume            ###   ########.fr       */
+/*   Updated: 2026/12/08 13:56:41 by blume            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -40,7 +40,7 @@ void	index_stack(t_stack *stack_a)
 	}
 }
 
-double	compute_disorder(const t_stack *stack_a, t_bench *bench)
+double	compute_disorder(const t_stack *stack_a)
 {
 	const t_stack	*outer;
 	const t_stack	*inner;
@@ -65,19 +65,14 @@ double	compute_disorder(const t_stack *stack_a, t_bench *bench)
 		outer = outer->next;
 	}
 	total_pairs = ((long) n * (long)(n - 1)) / 2;
-	bench->disorder = inversions * 10000 / total_pairs;
 	return ((double) inversions / (double) total_pairs);
 }
 
-void	sort_adaptive(t_stack **stack_a, t_stack **stack_b, t_bench *bench)
+void	sort_adaptive(t_stack **stack_a, t_stack **stack_b, double disorder, t_bench *bench)
 {
-	double	disorder;
-
 	if (!stack_a || !*stack_a || ft_stacksize(*stack_a) <= 1
 		|| is_sorted(*stack_a))
 		return ;
-	disorder = compute_disorder(*stack_a, bench);
-	bench->active_adaptive =1;
 	if (disorder < 0.2)
 	{
 		sort_simple(stack_a, bench);

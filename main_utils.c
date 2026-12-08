@@ -6,7 +6,7 @@
 /*   By: blume <blume@student.42.fr>                +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/27 13:27:51 by enviale           #+#    #+#             */
-/*   Updated: 2026/12/08 13:42:32 by blume            ###   ########.fr       */
+/*   Updated: 2026/12/08 13:56:49 by blume            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -81,9 +81,12 @@ int	flag_checker(char *str)
 
 int	choose_algo(t_stack **a, t_stack **b, int flag, t_bench *bench)
 {
+	double	disorder;
 	if (is_sorted(*a))
 		return (0);
 	index_stack(*a);
+	disorder = compute_disorder(*a);
+	bench->disorder = disorder * 10000;
 	if (flag == 1)
 	{
 		bench->strategy = "simple / O(n²)";
@@ -100,6 +103,6 @@ int	choose_algo(t_stack **a, t_stack **b, int flag, t_bench *bench)
 		sort_complex(a, b, bench);
 	}
 	else if (flag == 4)
-		sort_adaptive(a, b, bench);
+		sort_adaptive(a, b, disorder,bench);
 	return (0);
 }

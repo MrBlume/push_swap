@@ -6,7 +6,7 @@
 /*   By: blume <blume@student.42.fr>                +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/24 14:07:54 by enviale           #+#    #+#             */
-/*   Updated: 2026/12/08 13:43:43 by blume            ###   ########.fr       */
+/*   Updated: 2026/12/08 13:56:46 by blume            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -43,8 +43,8 @@ typedef struct s_bench
 }	t_bench;
 
 void	index_stack(t_stack *stack_a);
-double	compute_disorder(const t_stack *stack_a, t_bench *bench);
-void	sort_adaptive(t_stack **stack_a, t_stack **stack_b, t_bench *bench);
+double	compute_disorder(const t_stack *stack_a);
+void	sort_adaptive(t_stack **stack_a, t_stack **stack_b, double disorder, t_bench *bench);
 
 void	sort_complex(t_stack **stack_a, t_stack **stack_b, t_bench *bench);
 
