@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   main_utils.c                                       :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: enviale <enviale@student.42.fr>            +#+  +:+       +#+        */
+/*   By: blume <blume@student.42.fr>                +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/27 13:27:51 by enviale           #+#    #+#             */
-/*   Updated: 2026/12/07 18:09:24 by enviale          ###   ########.fr       */
+/*   Updated: 2026/12/08 13:42:32 by blume            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -100,9 +100,6 @@ int	choose_algo(t_stack **a, t_stack **b, int flag, t_bench *bench)
 		sort_complex(a, b, bench);
 	}
 	else if (flag == 4)
-	{
-		bench->strategy = "adaptive";
 		sort_adaptive(a, b, bench);
-	}
 	return (0);
 }

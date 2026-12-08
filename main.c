@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   main.c                                             :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: enviale <enviale@student.42.fr>            +#+  +:+       +#+        */
+/*   By: blume <blume@student.42.fr>                +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/24 14:05:29 by enviale           #+#    #+#             */
-/*   Updated: 2026/12/07 18:11:02 by enviale          ###   ########.fr       */
+/*   Updated: 2026/12/08 13:39:47 by blume            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -103,7 +103,8 @@ int	main(int argc, char *argv[])
 			stack_clear(&stack_b), 1);
 	if (stack_a)
 		choose_algo(&stack_a, &stack_b, flag, bench);
-	print_bench(bench);
+	if (bench->active == 1)
+		print_bench(bench);
 	return (bench_clear(bench), stack_clear(&stack_a),
 		stack_clear(&stack_b), 0);
 }
