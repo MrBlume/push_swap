@@ -6,7 +6,7 @@
 /*   By: enviale <enviale@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/27 13:27:51 by enviale           #+#    #+#             */
-/*   Updated: 2026/12/08 14:29:40 by enviale          ###   ########.fr       */
+/*   Updated: 2026/12/08 15:03:51 by enviale          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -50,7 +50,7 @@ int	checker(char *str)
 
 	if (!str || str[0] == '\0')
 		return (-1);
-	tab = ft_split(str, ' ');
+	tab = ft_split(str);
 	if (!tab || !tab[0])
 		return (free_split(tab), -1);
 	i = 0;

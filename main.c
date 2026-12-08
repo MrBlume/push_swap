@@ -3,16 +3,16 @@
 /*                                                        :::      ::::::::   */
 /*   main.c                                             :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: blume <blume@student.42.fr>                +#+  +:+       +#+        */
+/*   By: enviale <enviale@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/24 14:05:29 by enviale           #+#    #+#             */
-/*   Updated: 2026/12/08 13:39:47 by blume            ###   ########.fr       */
+/*   Updated: 2026/12/08 14:51:59 by enviale          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "push_swap.h"
 
-static int	append_arg_to_stack(t_stack **stack_a, const char *arg)
+static int	append_arg_to_stack(t_stack **stack_a, char *arg)
 {
 	char	**tab;
 	int		i;
@@ -21,7 +21,7 @@ static int	append_arg_to_stack(t_stack **stack_a, const char *arg)
 
 	if (checker((char *)arg) == -1)
 		return (-1);
-	tab = ft_split(arg, ' ');
+	tab = ft_split(arg);
 	if (!tab)
 		return (-1);
 	i = -1;
