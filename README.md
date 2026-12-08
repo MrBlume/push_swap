@@ -50,7 +50,7 @@ Git identities: **advasseu** = commits "Adrien Vasseur" (GitHub `MrBlume`), **en
 
 | Part | Written by | Modified / fixed by |
 |---|---|---|
-| `libft` submodule | advasseu | – |
+| `libft` submodule | advasseu | advasseu |
 | `ft_printf` submodule | enviale | advasseu: linked it as a submodule and updated the pointers |
 | `Makefile` | advasseu | enviale: small fixes (1 line left) |
 | Operations `fct_utils/*.c` (11 files) | enviale (~80 % of lines) | advasseu: adapted them to the stacks and bench counters, moved output to stdout |
@@ -58,7 +58,7 @@ Git identities: **advasseu** = commits "Adrien Vasseur" (GitHub `MrBlume`), **en
 | Parsing, flags, errors, duplicates (`main.c`, `main_utils.c`, `main_utils2.c`) | enviale | advasseu: rewired to the algorithms and bench; enviale: fixes (duplicates, "0" bug) |
 | Disorder metric + 4 algorithms + `algos/utils.c` | advasseu (~80 % of lines) | enviale: norm rewrite, fixes, strategy-name display |
 | `--bench` (`bench_utils.c`) | enviale | advasseu: counters and output updates; enviale: display fixes (disorder, zeros) |
-| Norminette and final checks | enviale | – |
+| Norminette and final checks | enviale | enviale |
 | README | advasseu (first draft) | both (final version) |
 
 ## Resources
