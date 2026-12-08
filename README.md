@@ -27,7 +27,6 @@ make re     # rebuild
 ```
 
 ```bash
-git clone --recurse-submodules <repo>
 ./push_swap [--simple|--medium|--complex|--adaptive] [--bench] 4 67 3 87 23
 ARG="4 67 3 87 23"; ./push_swap $ARG | ./checker_linux $ARG
 ```
