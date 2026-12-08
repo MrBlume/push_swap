@@ -6,7 +6,7 @@
 /*   By: enviale <enviale@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/24 14:07:54 by enviale           #+#    #+#             */
-/*   Updated: 2026/12/07 18:08:57 by enviale          ###   ########.fr       */
+/*   Updated: 2026/12/08 13:24:24 by enviale          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -26,7 +26,7 @@ typedef struct s_stack
 typedef struct s_bench
 {
 	int		active;
-	double	disorder;
+	int		disorder;
 	char	*strategy;
 	int		total_ops;
 	int		total_pa;

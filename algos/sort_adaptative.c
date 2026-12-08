@@ -6,7 +6,7 @@
 /*   By: enviale <enviale@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/24 10:43:56 by enviale           #+#    #+#             */
-/*   Updated: 2026/12/07 17:37:28 by enviale          ###   ########.fr       */
+/*   Updated: 2026/12/08 13:24:17 by enviale          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -65,7 +65,7 @@ double	compute_disorder(const t_stack *stack_a, t_bench *bench)
 		outer = outer->next;
 	}
 	total_pairs = ((long) n * (long)(n - 1)) / 2;
-	bench->disorder = (double)inversions / (double)total_pairs;
+	bench->disorder = inversions * 10000 / total_pairs;
 	return ((double) inversions / (double) total_pairs);
 }
 
